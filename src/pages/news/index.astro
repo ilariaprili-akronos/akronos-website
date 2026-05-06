@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Footer from '../../components/Footer.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const sortedNews = allNews.sort((a, b) => {
+  return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
+});
+---
+
+<BaseLayout title="News" description="Ultime notizie, aggiornamenti e articoli da Akronos.">
+  <Nav />
+  
+  <Hero 
+    title="News"
+    subtitle="Aggiornamenti dal mondo di Akronos"
+    backgroundImage="/images/hero/news-hero.jpg"
+    fullHeight={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      {sortedNews.length > 0 ? (
+        <div class="news-grid">
+          {sortedNews.map((news) => (
+            <NewsCard
+              title={news.data.title}
+              date={news.data.date}
+              image={news.data.image}
+              excerpt={news.data.excerpt}
+              slug={news.slug}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p>Nessuna news disponibile al momento. Torna presto per gli aggiornamenti!</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .empty-state p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+📁 SITO AKRONOS - STRUTTURA COMPLETA
+=====================================
+
+akronos/
+│
+├── 📄 CONFIG & DOCS
+│   ├── package.json          # Dipendenze Astro
+│   ├── astro.config.mjs      # Config Astro
+│   ├── netlify.toml          # Config Netlify + redirect /admin
+│   ├── tsconfig.json         # Config TypeScript
+│   ├── .gitignore            # File da ignorare
+│   ├── README.md             # Documentazione principale
+│   ├── DEPLOY.md             # Guida deploy Netlify
+│   ├── QUICKSTART.md         # Quick start 3 comandi
+│   └── CHECKLIST.md          # Verifica completamento
+│
+├── 📁 public/ (file statici)
+│   ├── favicon.svg           # Logo Akronos
+│   ├── admin/
+│   │   ├── index.html        # Interface Decap CMS
+│   │   └── config.yml        # Config CMS (collezioni)
+│   └── images/
+│       ├── hero/             # 6 hero images (home, about, projects...)
+│       ├── projects/         # 9 cover progetti
+│       ├── team/             # 5 foto team
+│       ├── news/             # 2 news images
+│       ├── books/            # 1 book cover
+│       └── uploads/          # Cartella upload CMS
+│
+└── 📁 src/
+    │
+    ├── 📁 content/ (markdown)
+    │   ├── config.ts         # Schema Content Collections
+    │   ├── projects/         # 9 progetti (8 reali + 1 placeholder)
+    │   │   ├── stati-infanzia.md
+    │   │   ├── african-youth.md
+    │   │   ├── ghanaagri.md
+    │   │   ├── italiani-est.md
+    │   │   ├── paradise-broken.md
+    │   │   ├── italiani-germania.md
+    │   │   ├── open-africa.md
+    │   │   ├── italiani-belgio.md
+    │   │   └── nuovo-progetto-placeholder.md
+    │   ├── news/             # 2 news
+    │   │   ├── 2021-04-15-paradise-broken-world-press-photo.md
+    │   │   └── 2018-11-20-premio-premiolino.md
+    │   └── books/            # 1 libro
+    │       └── voices-margins.md
+    │
+    ├── 📁 layouts/ (2)
+    │   ├── BaseLayout.astro  # Layout base (nav, footer, stili globali)
+    │   └── ProjectLayout.astro # Layout singolo progetto
+    │
+    ├── 📁 components/ (8)
+    │   ├── Nav.astro         # Navigazione responsive
+    │   ├── Hero.astro        # Hero full-screen
+    │   ├── Footer.astro      # Footer con social
+    │   ├── ProjectCard.astro # Card progetto
+    │   ├── ProjectGrid.astro # Griglia + filtri
+    │   ├── TeamMember.astro  # Membro team
+    │   ├── NewsCard.astro    # Card news
+    │   └── BookCard.astro    # Card libro
+    │
+    └── 📁 pages/ (9 pagine)
+        ├── index.astro           # 🏠 Home
+        ├── chi-siamo.astro       # 👥 Chi Siamo
+        ├── libri.astro           # 📚 Libri
+        ├── contatti.astro        # 📧 Contatti
+        ├── progetti/
+        │   ├── index.astro       # 📸 Galleria progetti
+        │   └── [slug].astro      # Singolo progetto (dynamic)
+        └── news/
+            ├── index.astro       # 📰 Lista news
+            └── [slug].astro      # Singola news (dynamic)
+
+────────────────────────────────────────
+
+📊 STATISTICHE
+
+Files:         38 file di codice
+Linee Astro:   2405 linee
+Immagini:      38 placeholder SVG
+Componenti:    8 componenti riutilizzabili
+Pagine:        9 pagine/route
+Contenuti:     12 markdown (9 progetti + 2 news + 1 libro)
+
+────────────────────────────────────────
+
+🎨 DESIGN SYSTEM
+
+Palette:
+  • Nero:    #0a0a0a (background)
+  • Oro:     #c8a96e (accent)
+  • Bianco:  #f0ece4 (text)
+
+Fonts:
+  • Playfair Display (titoli serif)
+  • Inter (body sans)
+
+Layout:
+  • Max-width: 1400px
+  • Grid progetti: auto-fill 380px
+  • Responsive: 375px / 768px / 1440px
+
+────────────────────────────────────────
+
+✅ PRONTO AL DEPLOY!
+
+1. git init && git add . && git commit -m "Initial"
+2. Push su GitHub
+3. Deploy su Netlify (2 minuti)
+4. Abilita Identity + Git Gateway
+5. Accedi a /admin
+
+────────────────────────────────────────

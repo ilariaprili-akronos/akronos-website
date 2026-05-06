@@ -1,0 +1,68 @@
+backend:
+  name: github
+  repo: TUO-USERNAME/akronos
+  branch: main
+  base_url: https://your-oauth-worker.TUO-USERNAME.workers.dev
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "it"
+
+collections:
+  - name: "projects"
+    label: "Progetti"
+    label_singular: "Progetto"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Titolo", name: "title", widget: "string"}
+      - {label: "Slug", name: "slug", widget: "string", required: false, hint: "Auto-generato se lasciato vuoto"}
+      - label: "Categoria"
+        name: "category"
+        widget: "select"
+        options:
+          - {label: "Reportage", value: "reportage"}
+          - {label: "Documentary", value: "documentary"}
+          - {label: "Multimedia", value: "multimedia"}
+      - {label: "Anno", name: "year", widget: "number", value_type: "int", min: 2000, max: 2030}
+      - {label: "Paesi", name: "countries", widget: "string", required: false, hint: "Es: Italia, Francia, Germania"}
+      - {label: "Immagine di copertina", name: "coverImage", widget: "image"}
+      - {label: "Descrizione breve", name: "description", widget: "text", required: true}
+      - {label: "In evidenza", name: "featured", widget: "boolean", default: false}
+      - {label: "Testo completo", name: "body", widget: "markdown"}
+
+  - name: "news"
+    label: "News"
+    label_singular: "Notizia"
+    folder: "src/content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Titolo", name: "title", widget: "string"}
+      - {label: "Data pubblicazione", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD"}
+      - {label: "Immagine", name: "image", widget: "image"}
+      - {label: "Estratto", name: "excerpt", widget: "text", required: false}
+      - {label: "Contenuto", name: "body", widget: "markdown"}
+
+  - name: "books"
+    label: "Libri"
+    label_singular: "Libro"
+    folder: "src/content/books"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - {label: "Titolo", name: "title", widget: "string"}
+      - {label: "Autore", name: "author", widget: "string"}
+      - {label: "Anno pubblicazione", name: "year", widget: "number", value_type: "int", required: false}
+      - {label: "Copertina", name: "cover", widget: "image"}
+      - {label: "Link acquisto", name: "buyLink", widget: "string", required: false}
+      - {label: "Descrizione", name: "description", widget: "text"}
+      - {label: "Contenuto", name: "body", widget: "markdown", required: false}

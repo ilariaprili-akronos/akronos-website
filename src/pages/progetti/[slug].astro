@@ -1,0 +1,86 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<ProjectLayout 
+  title={project.data.title}
+  description={project.data.description}
+  coverImage={project.data.coverImage}
+>
+  <Nav slot="before" />
+  
+  <div class="project-meta">
+    <div class="project-meta-item">
+      <span class="label">Categoria</span>
+      <span class="project-meta-value">{project.data.category}</span>
+    </div>
+    <div class="project-meta-item">
+      <span class="label">Anno</span>
+      <span class="project-meta-value">{project.data.year}</span>
+    </div>
+    {project.data.countries && (
+      <div class="project-meta-item">
+        <span class="label">Paesi</span>
+        <span class="project-meta-value">{project.data.countries}</span>
+      </div>
+    )}
+  </div>
+
+  <div class="project-markdown">
+    <Content />
+  </div>
+
+  <Footer />
+</ProjectLayout>
+
+<style>
+  .project-meta {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin: 2rem 0 3rem;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .project-meta-value {
+    font-size: 1.125rem;
+    color: var(--text-primary);
+    text-transform: capitalize;
+  }
+
+  .project-markdown {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .project-meta {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+</style>

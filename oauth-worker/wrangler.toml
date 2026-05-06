@@ -1,0 +1,12 @@
+name = "akronos-oauth"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Segreti da configurare via CLI:
+#   wrangler secret put GITHUB_CLIENT_ID
+#   wrangler secret put GITHUB_CLIENT_SECRET
+#
+# Non inserire mai i valori reali in questo file — usare i secret Cloudflare.
+
+[vars]
+# Nessuna variabile pubblica necessaria. I segreti sono gestiti via wrangler secret.

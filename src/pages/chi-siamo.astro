@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+import TeamMember from '../components/TeamMember.astro';
+---
+
+<BaseLayout title="Chi Siamo" description="Akronos è un'associazione culturale fondata nel 2013, dedicata al giornalismo indipendente e al fotoreportage d'autore.">
+  <Nav />
+  
+  <Hero 
+    title="Chi Siamo"
+    subtitle="Raccontiamo il mondo attraverso l'obiettivo"
+    backgroundImage="/images/hero/about-hero.jpg"
+    fullHeight={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>La nostra storia</h2>
+          <p>
+            <strong>Akronos</strong> è un'associazione culturale fondata nel <strong>2013</strong>, 
+            dedicata al giornalismo indipendente e alla narrazione visiva di alta qualità. 
+            Nel corso degli anni abbiamo documentato storie in oltre <strong>20 paesi</strong>, 
+            dando voce a comunità e realtà spesso ignorate dai media tradizionali.
+          </p>
+          <p>
+            Il nostro lavoro è stato riconosciuto con prestigiosi premi, tra cui il 
+            <strong>Premio Premiolino</strong>, uno dei più importanti riconoscimenti 
+            per il giornalismo italiano. Ogni progetto nasce da un profondo impegno 
+            nell'indagine e nella ricerca, con l'obiettivo di raccontare la complessità 
+            del mondo contemporaneo attraverso immagini potenti e storie autentiche.
+          </p>
+          <p>
+            Crediamo nel potere del fotoreportage come strumento di denuncia, 
+            testimonianza e cambiamento sociale. Il nostro approccio coniuga rigore 
+            giornalistico e sensibilità artistica, creando narrazioni che vanno oltre 
+            la semplice documentazione per diventare opere d'autore.
+          </p>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-number">2013</span>
+            <span class="stat-label">Anno di fondazione</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">20+</span>
+            <span class="stat-label">Paesi documentati</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">Premio</span>
+            <span class="stat-label">Premiolino</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <header class="section-header">
+        <h2>Il nostro team</h2>
+        <p class="section-subtitle">
+          Fotografi, giornalisti e videomaker uniti dalla passione per la narrazione visiva
+        </p>
+      </header>
+
+      <div class="team-grid">
+        <TeamMember 
+          name="Ilaria Prili"
+          role="Fotografa / Presidente"
+          image="/images/team/ilaria-prili.jpg"
+        />
+        <TeamMember 
+          name="Riccardo Venturi"
+          role="Fotografo (2× World Press Photo)"
+          image="/images/team/riccardo-venturi.jpg"
+        />
+        <TeamMember 
+          name="Lorenzo Colantoni"
+          role="Giornalista / Videomaker"
+          image="/images/team/lorenzo-colantoni.jpg"
+        />
+        <TeamMember 
+          name="Federico Mascolo"
+          role="Project Manager"
+          image="/images/team/federico-mascolo.jpg"
+        />
+        <TeamMember 
+          name="Arianna Massimi"
+          role="Video Maker / Project Manager"
+          image="/images/team/arianna-massimi.jpg"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="mission-content">
+        <h2>La nostra missione</h2>
+        <p class="tagline">
+          "Dare voce a chi non ha voce, raccontare le storie che contano"
+        </p>
+        <p>
+          Akronos nasce dalla convinzione che il giornalismo visivo possa essere 
+          uno strumento potente di cambiamento. Ogni nostro progetto parte da una 
+          ricerca approfondita e si sviluppa attraverso lunghi periodi di immersione 
+          nelle comunità che documentiamo.
+        </p>
+        <p>
+          Non ci limitiamo a fotografare: costruiamo relazioni, ascoltiamo storie, 
+          partecipiamo alla vita delle persone. Solo così possiamo creare narrazioni 
+          autentiche che vanno oltre gli stereotipi e restituiscono la complessità 
+          e la dignità di ogni storia umana.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: var(--bg-card);
+    border-left: 3px solid var(--accent);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3rem;
+    justify-items: center;
+  }
+
+  .mission-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .mission-content h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .mission-content .tagline {
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    display: block;
+  }
+
+  .mission-content p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  @media (max-width: 968px) {
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-stats {
+      flex-direction: row;
+      justify-content: space-around;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-stats {
+      flex-direction: column;
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+  }
+</style>

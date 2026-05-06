@@ -1,0 +1,100 @@
+---
+interface Props {
+  title: string;
+  date: string;
+  image: string;
+  excerpt?: string;
+  slug: string;
+}
+
+const { title, date, image, excerpt, slug } = Astro.props;
+
+const formatDate = (dateString: string) => {
+  const d = new Date(dateString);
+  return d.toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' });
+};
+---
+
+<article class="news-card">
+  <a href={`/news/${slug}`} class="news-card-link">
+    <div class="news-card-image-wrapper">
+      <img src={image} alt={title} class="news-card-image" />
+    </div>
+    <div class="news-card-content">
+      <time class="news-card-date label">{formatDate(date)}</time>
+      <h3 class="news-card-title">{title}</h3>
+      {excerpt && <p class="news-card-excerpt">{excerpt}</p>}
+    </div>
+  </a>
+</article>
+
+<style>
+  .news-card {
+    background-color: var(--bg-card);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .news-card-link {
+    display: block;
+    color: inherit;
+  }
+
+  .news-card-image-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .news-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .news-card:hover .news-card-image {
+    transform: scale(1.05);
+  }
+
+  .news-card-content {
+    padding: 1.5rem;
+  }
+
+  .news-card-date {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+  }
+
+  .news-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .news-card-excerpt {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .news-card-title {
+      font-size: 1.25rem;
+    }
+
+    .news-card-content {
+      padding: 1.25rem;
+    }
+  }
+</style>

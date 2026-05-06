@@ -1,0 +1,90 @@
+---
+interface Props {
+  name: string;
+  role: string;
+  image?: string;
+}
+
+const { name, role, image } = Astro.props;
+---
+
+<div class="team-member">
+  <div class="team-member-image-wrapper">
+    {image ? (
+      <img src={image} alt={name} class="team-member-image" />
+    ) : (
+      <div class="team-member-placeholder">
+        <span>{name.split(' ').map(n => n[0]).join('')}</span>
+      </div>
+    )}
+  </div>
+  <h3 class="team-member-name">{name}</h3>
+  <p class="team-member-role">{role}</p>
+</div>
+
+<style>
+  .team-member {
+    text-align: center;
+  }
+
+  .team-member-image-wrapper {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border);
+  }
+
+  .team-member-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .team-member:hover .team-member-image {
+    transform: scale(1.1);
+  }
+
+  .team-member-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  }
+
+  .team-member-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  .team-member-role {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .team-member-image-wrapper {
+      width: 150px;
+      height: 150px;
+    }
+
+    .team-member-placeholder {
+      font-size: 2rem;
+    }
+
+    .team-member-name {
+      font-size: 1.25rem;
+    }
+  }
+</style>

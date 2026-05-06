@@ -1,0 +1,138 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+interface Project {
+  slug: string;
+  data: {
+    title: string;
+    category: string;
+    coverImage: string;
+    description: string;
+  };
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="projects-section">
+  <div class="projects-filters">
+    <button class="filter-btn active" data-filter="all">Tutti</button>
+    <button class="filter-btn" data-filter="reportage">Reportage</button>
+    <button class="filter-btn" data-filter="documentary">Documentary</button>
+    <button class="filter-btn" data-filter="multimedia">Multimedia</button>
+  </div>
+
+  <div class="projects-grid">
+    {projects.map((project) => (
+      <div class="project-item" data-category={project.data.category}>
+        <ProjectCard
+          title={project.data.title}
+          category={project.data.category}
+          coverImage={project.data.coverImage}
+          description={project.data.description}
+          slug={project.slug}
+        />
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .projects-section {
+    width: 100%;
+  }
+
+  .projects-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.75rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    color: var(--bg-primary);
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-item {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.4s ease;
+  }
+
+  .project-item.hidden {
+    opacity: 0;
+    transform: scale(0.9);
+    height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (max-width: 768px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-filters {
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.65rem 1.25rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.getAttribute('data-filter');
+      
+      // Update active button
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      
+      // Filter projects
+      projectItems.forEach(item => {
+        const category = item.getAttribute('data-category');
+        
+        if (filter === 'all' || category === filter) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

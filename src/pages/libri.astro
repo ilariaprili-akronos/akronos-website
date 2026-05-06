@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+import BookCard from '../components/BookCard.astro';
+import { getCollection } from 'astro:content';
+
+const books = await getCollection('books');
+const sortedBooks = books.sort((a, b) => {
+  const yearA = a.data.year || 0;
+  const yearB = b.data.year || 0;
+  return yearB - yearA;
+});
+---
+
+<BaseLayout title="Libri" description="Le nostre pubblicazioni e i libri dei membri del team.">
+  <Nav />
+  
+  <Hero 
+    title="Libri"
+    subtitle="Le nostre pubblicazioni"
+    backgroundImage="/images/hero/books-hero.jpg"
+    fullHeight={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="books-intro">
+        <p>
+          I nostri progetti si trasformano in libri fotografici, pubblicazioni editoriali 
+          e raccolte che documentano anni di lavoro sul campo. Ogni volume è un'opera 
+          d'autore che testimonia le storie raccolte durante i nostri reportage.
+        </p>
+      </div>
+
+      {books.length > 0 ? (
+        <div class="books-grid">
+          {sortedBooks.map((book) => (
+            <BookCard
+              title={book.data.title}
+              author={book.data.author}
+              cover={book.data.cover}
+              description={book.data.description}
+              buyLink={book.data.buyLink}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p>Nessun libro disponibile al momento. Torna presto per scoprire le nostre pubblicazioni!</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .books-intro {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    text-align: center;
+  }
+
+  .books-intro p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .empty-state p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .books-grid {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+</style>

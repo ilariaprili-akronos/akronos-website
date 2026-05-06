@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const sortedProjects = allProjects.sort((a, b) => b.data.year - a.data.year);
+---
+
+<BaseLayout title="Progetti" description="Esplora i nostri fotoreportage d'autore da tutto il mondo.">
+  <Nav />
+  
+  <Hero 
+    title="I Nostri Progetti"
+    subtitle="Storie dal mondo raccontate attraverso l'obiettivo"
+    backgroundImage="/images/hero/projects-hero.jpg"
+    fullHeight={false}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-intro">
+        <p>
+          Ogni progetto rappresenta mesi di ricerca, documentazione e immersione 
+          nelle comunità che raccontiamo. Dalla migrazione alle trasformazioni sociali, 
+          dall'agricoltura sostenibile alle nuove generazioni, esploriamo temi universali 
+          attraverso storie individuali e autentiche.
+        </p>
+      </div>
+
+      <ProjectGrid projects={sortedProjects} />
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .projects-intro {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    text-align: center;
+  }
+
+  .projects-intro p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+</style>
