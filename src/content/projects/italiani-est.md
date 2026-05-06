@@ -1,6 +1,5 @@
 ---
 title: "Italiani dell'Est"
-slug: "italiani-est"
 category: "reportage"
 year: 2016
 countries: "Romania, Albania, Moldova"

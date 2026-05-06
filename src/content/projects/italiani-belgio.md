@@ -1,6 +1,5 @@
 ---
 title: "Italiani del Belgio"
-slug: "italiani-belgio"
 category: "reportage"
 year: 2014
 countries: "Belgio"

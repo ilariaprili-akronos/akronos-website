@@ -1,6 +1,5 @@
 ---
 title: "African Youth"
-slug: "african-youth"
 category: "documentary"
 year: 2019
 countries: "Ghana, Senegal, Kenya"

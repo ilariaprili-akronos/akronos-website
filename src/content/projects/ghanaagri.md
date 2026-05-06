@@ -1,6 +1,5 @@
 ---
 title: "GhanAgri"
-slug: "ghanaagri"
 category: "documentary"
 year: 2017
 countries: "Ghana"

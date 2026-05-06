@@ -4,7 +4,6 @@ const projects = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    slug: z.string().optional(),
     category: z.enum(['reportage', 'documentary', 'multimedia']),
     year: z.number(),
     countries: z.string().optional(),

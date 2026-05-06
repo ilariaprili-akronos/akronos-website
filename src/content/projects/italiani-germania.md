@@ -1,6 +1,5 @@
 ---
 title: "Italiani di Germania"
-slug: "italiani-germania"
 category: "reportage"
 year: 2015
 countries: "Germania"

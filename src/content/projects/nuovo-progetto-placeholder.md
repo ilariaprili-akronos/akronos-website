@@ -1,6 +1,5 @@
 ---
 title: "[Nuovo Progetto - Placeholder]"
-slug: "nuovo-progetto-placeholder"
 category: "reportage"
 year: 2024
 countries: "Da definire"

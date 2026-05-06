@@ -1,6 +1,5 @@
 ---
 title: "Paradise Broken"
-slug: "paradise-broken"
 category: "documentary"
 year: 2020
 countries: "Maldive, Mauritius, Seychelles"

@@ -1,6 +1,5 @@
 ---
 title: "Stati d'Infanzia"
-slug: "stati-infanzia"
 category: "reportage"
 year: 2018
 countries: "Italia, Europa"

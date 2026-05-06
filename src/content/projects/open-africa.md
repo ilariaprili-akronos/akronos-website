@@ -1,6 +1,5 @@
 ---
 title: "Open Africa"
-slug: "open-africa"
 category: "documentary"
 year: 2021
 countries: "Nigeria, Sud Africa, Etiopia"
